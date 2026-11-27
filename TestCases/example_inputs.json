@@ -1,0 +1,310 @@
+[
+  {
+    "id": "T01",
+    "feature": "Suffix acceptance",
+    "pattern": "(a|b)*abb",
+    "input": "aababb",
+    "expected": "accepted"
+  },
+  {
+    "id": "T02",
+    "feature": "Suffix rejection",
+    "pattern": "(a|b)*abb",
+    "input": "aabab",
+    "expected": "rejected"
+  },
+  {
+    "id": "T03",
+    "feature": "Star accepts empty",
+    "pattern": "a*",
+    "input": "",
+    "expected": "accepted"
+  },
+  {
+    "id": "T04",
+    "feature": "Concatenation rejects empty",
+    "pattern": "ab",
+    "input": "",
+    "expected": "rejected"
+  },
+  {
+    "id": "T05",
+    "feature": "Missing union operand",
+    "pattern": "a|",
+    "input": "a",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T06",
+    "feature": "Missing parenthesis",
+    "pattern": "(ab",
+    "input": "ab",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T07",
+    "feature": "Repeated star",
+    "pattern": "a**",
+    "input": "a",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T08",
+    "feature": "Unknown input symbol",
+    "pattern": "ab",
+    "input": "ac",
+    "expected": "input_error"
+  },
+  {
+    "id": "T09",
+    "feature": "Empty pattern",
+    "pattern": "",
+    "input": "a",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T10",
+    "feature": "Literal acceptance",
+    "pattern": "a",
+    "input": "a",
+    "expected": "accepted"
+  },
+  {
+    "id": "T11",
+    "feature": "Literal rejection",
+    "pattern": "a",
+    "input": "b",
+    "expected": "rejected"
+  },
+  {
+    "id": "T12",
+    "feature": "Full match only",
+    "pattern": "a",
+    "input": "aa",
+    "expected": "rejected"
+  },
+  {
+    "id": "T13",
+    "feature": "Union left branch",
+    "pattern": "a|b",
+    "input": "a",
+    "expected": "accepted"
+  },
+  {
+    "id": "T14",
+    "feature": "Union right branch",
+    "pattern": "a|b",
+    "input": "b",
+    "expected": "accepted"
+  },
+  {
+    "id": "T15",
+    "feature": "Concatenation precedence",
+    "pattern": "a|bb",
+    "input": "bb",
+    "expected": "accepted"
+  },
+  {
+    "id": "T16",
+    "feature": "Precedence rejection",
+    "pattern": "a|bb",
+    "input": "ab",
+    "expected": "rejected"
+  },
+  {
+    "id": "T17",
+    "feature": "Grouped repetition",
+    "pattern": "(ab)*",
+    "input": "abab",
+    "expected": "accepted"
+  },
+  {
+    "id": "T18",
+    "feature": "Grouped rejection",
+    "pattern": "(ab)*",
+    "input": "aba",
+    "expected": "rejected"
+  },
+  {
+    "id": "T19",
+    "feature": "Explicit epsilon",
+    "pattern": "ε",
+    "input": "",
+    "expected": "accepted"
+  },
+  {
+    "id": "T20",
+    "feature": "Epsilon rejects symbols",
+    "pattern": "ε",
+    "input": "a",
+    "expected": "rejected"
+  },
+  {
+    "id": "T21",
+    "feature": "Nullable union",
+    "pattern": "a|ε",
+    "input": "",
+    "expected": "accepted"
+  },
+  {
+    "id": "T22",
+    "feature": "Epsilon concatenation",
+    "pattern": "aεb",
+    "input": "ab",
+    "expected": "accepted"
+  },
+  {
+    "id": "T23",
+    "feature": "Epsilon cycle termination",
+    "pattern": "(ε|a)*",
+    "input": "aaa",
+    "expected": "accepted"
+  },
+  {
+    "id": "T24",
+    "feature": "Nested star",
+    "pattern": "(a*)*",
+    "input": "aaa",
+    "expected": "accepted"
+  },
+  {
+    "id": "T25",
+    "feature": "Empty group",
+    "pattern": "()",
+    "input": "",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T26",
+    "feature": "Leading union",
+    "pattern": "|a",
+    "input": "a",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T27",
+    "feature": "Leading star",
+    "pattern": "*a",
+    "input": "a",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T28",
+    "feature": "Extra closing parenthesis",
+    "pattern": "ab)",
+    "input": "ab",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T29",
+    "feature": "Unsupported plus",
+    "pattern": "a+",
+    "input": "a",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T30",
+    "feature": "Pattern whitespace",
+    "pattern": "a b",
+    "input": "ab",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T31",
+    "feature": "Input whitespace",
+    "pattern": "ab",
+    "input": "a b",
+    "expected": "input_error"
+  },
+  {
+    "id": "T32",
+    "feature": "Literal epsilon in test field",
+    "pattern": "ε",
+    "input": "ε",
+    "expected": "input_error"
+  },
+  {
+    "id": "T33",
+    "feature": "Case sensitivity",
+    "pattern": "A",
+    "input": "a",
+    "expected": "syntax_error"
+  },
+  {
+    "id": "T34",
+    "feature": "Pattern size boundary",
+    "pattern": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected": "accepted"
+  },
+  {
+    "id": "T35",
+    "feature": "Pattern size overflow",
+    "pattern": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "input": "",
+    "expected": "limit_error"
+  },
+  {
+    "id": "T36",
+    "feature": "Input size boundary",
+    "pattern": "a*",
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected": "accepted"
+  },
+  {
+    "id": "T37",
+    "feature": "Input size overflow",
+    "pattern": "a*",
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected": "limit_error"
+  },
+  {
+    "id": "T38",
+    "feature": "Group depth boundary",
+    "pattern": "((((((((((((((((((((((((((((((((a))))))))))))))))))))))))))))))))",
+    "input": "a",
+    "expected": "accepted"
+  },
+  {
+    "id": "T39",
+    "feature": "Group depth overflow",
+    "pattern": "(((((((((((((((((((((((((((((((((a)))))))))))))))))))))))))))))))))",
+    "input": "a",
+    "expected": "limit_error"
+  },
+  {
+    "id": "T40",
+    "feature": "Empty active-state propagation",
+    "pattern": "ab",
+    "input": "bbb",
+    "expected": "rejected"
+  },
+  {
+    "id": "T41",
+    "feature": "Star and union precedence",
+    "pattern": "ab*|b",
+    "input": "abbb",
+    "expected": "accepted"
+  },
+  {
+    "id": "T42",
+    "feature": "Epsilon star",
+    "pattern": "ε*",
+    "input": "",
+    "expected": "accepted"
+  },
+  {
+    "id": "T43",
+    "feature": "Multiple alternatives",
+    "pattern": "a|b|ab",
+    "input": "ab",
+    "expected": "accepted"
+  },
+  {
+    "id": "T44",
+    "feature": "Nested nullable expression",
+    "pattern": "((a|ε)b)*",
+    "input": "babb",
+    "expected": "accepted"
+  }
+]

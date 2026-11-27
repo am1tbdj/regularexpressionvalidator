@@ -1,0 +1,24 @@
+REGULAR EXPRESSION VALIDATOR - MILESTONE II
+
+Pattern: (a|b)*abb   Input: aababb
+Result: ACCEPTED
+  Step 0  ε  {q0, q1, q2, q4, q7, q8}  final=false
+  Step 1  a  {q1, q2, q3, q4, q6, q7, q8, q9, q10}  final=false
+  Step 2  a  {q1, q2, q3, q4, q6, q7, q8, q9, q10}  final=false
+  Step 3  b  {q1, q2, q4, q5, q6, q7, q8, q11, q12}  final=false
+  Step 4  a  {q1, q2, q3, q4, q6, q7, q8, q9, q10}  final=false
+  Step 5  b  {q1, q2, q4, q5, q6, q7, q8, q11, q12}  final=false
+  Step 6  b  {q1, q2, q4, q5, q6, q7, q8, q13}  final=true
+
+Pattern: (a|b)*abb   Input: aabab
+Result: REJECTED
+
+Pattern: a*   Input: epsilon (empty)
+Result: ACCEPTED
+
+Pattern: a|   Input: a
+Result: SYNTAX_ERROR - Expected a, b, ε, or a parenthesized expression. Position 3
+
+Pattern: ab   Input: ac
+Result: INPUT_ERROR - Input symbol "c" is outside {a, b}. Leave input blank for ε. Position 2
+

@@ -1,0 +1,6 @@
+{
+  "status": "not_executed_successfully",
+  "reason": "No executable Chromium was available in the code environment. The separate browser could not access its localhost and rejected local file URLs.",
+  "claims": "Core execution is verified. Browser controls, downloads and responsive rendering are not claimed as tested.",
+  "nextStep": "Run the optional Playwright script locally after installing its documented dependencies."
+}

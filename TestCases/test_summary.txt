@@ -1,0 +1,10 @@
+{
+  "named": "44/44",
+  "invariants": "10/10",
+  "differential": "3810/3810",
+  "failures": [],
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux"
+  }
+}

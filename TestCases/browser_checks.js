@@ -1,0 +1,50 @@
+'use strict';
+/** Optional browser checks and evidence. Requires Playwright 1.62.1 + Chromium. */
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require(require.resolve('playwright', { paths: [path.resolve(__dirname, '../SourceCode')] }));
+(async () => {
+  const root = path.resolve(__dirname, '..'), screenshots = path.join(root, 'Screenshots');
+  fs.mkdirSync(screenshots, {recursive:true});
+  const browser = await chromium.launch({headless:true,executablePath:process.env.REGEX_BROWSER_PATH || chromium.executablePath(),args:['--no-sandbox']});
+  const page = await browser.newPage({viewport:{width:1360,height:1050},deviceScaleFactor:1});
+  const errors = [], checks = [];
+  page.on('pageerror', error=>errors.push(error.message));
+  function record(name,condition) { assert(condition,name);checks.push({name,status:'PASS'}); }
+  async function statusIs(status){assert.equal(await page.locator('#result .status').innerText(),status);}
+  await page.goto(pathToFileURL(path.join(root,'SourceCode/index.html')).href);
+  await page.locator('#validate').click(); await statusIs('ACCEPTED');
+  record('Default accepted example',true);
+  record('Trace contains initial plus six input steps',await page.locator('#trace tbody tr').count()===7);
+  await page.locator('#next').click();record('Next-step control highlights row 1',(await page.locator('#step-label').innerText()).startsWith('Step 1 '));
+  await page.screenshot({path:path.join(screenshots,'01_accepted_trace.png'),fullPage:true});
+  await page.locator('summary').filter({hasText:'NFA transition table'}).click();
+  record('Transition table displays epsilon edges',(await page.locator('#transitions tbody').innerText()).includes('ε'));
+  await page.locator('summary').filter({hasText:'Expression tree'}).click();
+  record('Expression tree displays concat node',(await page.locator('#ast').innerText()).includes('concat'));
+  await page.screenshot({path:path.join(screenshots,'02_ast_and_transitions.png'),fullPage:true});
+  const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const download=await downloadPromise;
+  const exportPath=path.join(__dirname,'browser_export.json');await download.saveAs(exportPath);
+  record('JSON download contains accepted result',JSON.parse(fs.readFileSync(exportPath,'utf8')).status==='accepted');
+  await page.locator('[data-example="rejected"]').click();await statusIs('REJECTED');record('Rejected example',true);
+  await page.screenshot({path:path.join(screenshots,'03_rejected.png'),fullPage:true});
+  await page.locator('[data-example="empty"]').click();await statusIs('ACCEPTED');record('Empty input accepted by a star',true);
+  record('Empty input has exactly one trace row',await page.locator('#trace tbody tr').count()===1);
+  await page.screenshot({path:path.join(screenshots,'04_empty_string.png'),fullPage:true});
+  await page.locator('[data-example="invalid"]').click();await statusIs('SYNTAX ERROR');record('Syntax error shown',true);
+  record('Error points at missing operand position 3',(await page.locator('#result').innerText()).includes('Position 3'));
+  record('Old trace hidden after syntax error',await page.locator('#details').isHidden());
+  await page.screenshot({path:path.join(screenshots,'05_syntax_error.png'),fullPage:true});
+  await page.locator('#pattern').fill('ab');await page.locator('#test-string').fill('ac');await page.locator('#validate').click();await statusIs('INPUT ERROR');record('Input alphabet error shown',true);
+  await page.screenshot({path:path.join(screenshots,'06_input_error.png'),fullPage:true});
+  await page.locator('#reset').click();record('Reset clears both fields',(await page.locator('#pattern').inputValue())===''&&(await page.locator('#test-string').inputValue())==='');
+  await page.setViewportSize({width:390,height:844});await page.locator('[data-example="accepted"]').click();await statusIs('ACCEPTED');
+  record('Mobile layout has no page-width overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  await page.screenshot({path:path.join(screenshots,'07_mobile.png'),fullPage:true});
+  record('No browser JavaScript exceptions',errors.length===0);
+  const result={executedAt:new Date().toISOString(),browser:await browser.version(),playwright:require(require.resolve('playwright/package.json',{paths:[path.resolve(__dirname,'../SourceCode')]})).version,checksPassed:checks.length,checks,errors};
+  fs.writeFileSync(path.join(__dirname,'browser_results.json'),JSON.stringify(result,null,2));
+  await browser.close();console.log(JSON.stringify(result,null,2));
+})().catch(error=>{console.error(error);process.exitCode=1;});

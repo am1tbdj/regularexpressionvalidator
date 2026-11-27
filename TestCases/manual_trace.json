@@ -1,0 +1,249 @@
+{
+  "status": "accepted",
+  "syntaxValid": true,
+  "pattern": "(a|b)*abb",
+  "input": "aababb",
+  "ast": {
+    "type": "concat",
+    "left": {
+      "type": "concat",
+      "left": {
+        "type": "concat",
+        "left": {
+          "type": "star",
+          "child": {
+            "type": "union",
+            "left": {
+              "type": "literal",
+              "value": "a"
+            },
+            "right": {
+              "type": "literal",
+              "value": "b"
+            }
+          }
+        },
+        "right": {
+          "type": "literal",
+          "value": "a"
+        }
+      },
+      "right": {
+        "type": "literal",
+        "value": "b"
+      }
+    },
+    "right": {
+      "type": "literal",
+      "value": "b"
+    }
+  },
+  "nfa": {
+    "start": 0,
+    "final": 13,
+    "states": [
+      [
+        {
+          "symbol": null,
+          "to": 1
+        },
+        {
+          "symbol": null,
+          "to": 7
+        }
+      ],
+      [
+        {
+          "symbol": null,
+          "to": 2
+        },
+        {
+          "symbol": null,
+          "to": 4
+        }
+      ],
+      [
+        {
+          "symbol": "a",
+          "to": 3
+        }
+      ],
+      [
+        {
+          "symbol": null,
+          "to": 6
+        }
+      ],
+      [
+        {
+          "symbol": "b",
+          "to": 5
+        }
+      ],
+      [
+        {
+          "symbol": null,
+          "to": 6
+        }
+      ],
+      [
+        {
+          "symbol": null,
+          "to": 1
+        },
+        {
+          "symbol": null,
+          "to": 7
+        }
+      ],
+      [
+        {
+          "symbol": null,
+          "to": 8
+        }
+      ],
+      [
+        {
+          "symbol": "a",
+          "to": 9
+        }
+      ],
+      [
+        {
+          "symbol": null,
+          "to": 10
+        }
+      ],
+      [
+        {
+          "symbol": "b",
+          "to": 11
+        }
+      ],
+      [
+        {
+          "symbol": null,
+          "to": 12
+        }
+      ],
+      [
+        {
+          "symbol": "b",
+          "to": 13
+        }
+      ],
+      []
+    ]
+  },
+  "accepted": true,
+  "trace": [
+    {
+      "step": 0,
+      "symbol": "ε",
+      "active": [
+        0,
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "accepting": false
+    },
+    {
+      "step": 1,
+      "symbol": "a",
+      "active": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "accepting": false
+    },
+    {
+      "step": 2,
+      "symbol": "a",
+      "active": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "accepting": false
+    },
+    {
+      "step": 3,
+      "symbol": "b",
+      "active": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12
+      ],
+      "accepting": false
+    },
+    {
+      "step": 4,
+      "symbol": "a",
+      "active": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "accepting": false
+    },
+    {
+      "step": 5,
+      "symbol": "b",
+      "active": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12
+      ],
+      "accepting": false
+    },
+    {
+      "step": 6,
+      "symbol": "b",
+      "active": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13
+      ],
+      "accepting": true
+    }
+  ]
+}

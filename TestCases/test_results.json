@@ -1,0 +1,533 @@
+{
+  "executedAt": "2026-11-26T07:46:55.406Z",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "limits": {
+    "pattern": 160,
+    "input": 200,
+    "depth": 32
+  },
+  "namedTotal": 44,
+  "namedPassed": 44,
+  "invariantTotal": 10,
+  "invariantPassed": 10,
+  "differentialPatterns": 30,
+  "differentialStrings": 127,
+  "differentialTotal": 3810,
+  "differentialFailures": 0,
+  "benchmark": [
+    {
+      "inputLength": 0,
+      "repetitions": 200,
+      "totalMs": 0.06
+    },
+    {
+      "inputLength": 25,
+      "repetitions": 200,
+      "totalMs": 2.704
+    },
+    {
+      "inputLength": 50,
+      "repetitions": 200,
+      "totalMs": 5.38
+    },
+    {
+      "inputLength": 100,
+      "repetitions": 200,
+      "totalMs": 10.958
+    },
+    {
+      "inputLength": 200,
+      "repetitions": 200,
+      "totalMs": 30.054
+    }
+  ],
+  "results": [
+    {
+      "id": "T01",
+      "feature": "Suffix acceptance",
+      "pattern": "(a|b)*abb",
+      "input": "aababb",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "feature": "Suffix rejection",
+      "pattern": "(a|b)*abb",
+      "input": "aabab",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "feature": "Star accepts empty",
+      "pattern": "a*",
+      "input": "",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "feature": "Concatenation rejects empty",
+      "pattern": "ab",
+      "input": "",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "feature": "Missing union operand",
+      "pattern": "a|",
+      "input": "a",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 3,
+      "actualPosition": 3,
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "feature": "Missing parenthesis",
+      "pattern": "(ab",
+      "input": "ab",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 4,
+      "actualPosition": 4,
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "feature": "Repeated star",
+      "pattern": "a**",
+      "input": "a",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 3,
+      "actualPosition": 3,
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "feature": "Unknown input symbol",
+      "pattern": "ab",
+      "input": "ac",
+      "expected": "input_error",
+      "actual": "input_error",
+      "expectedPosition": 2,
+      "actualPosition": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "feature": "Empty pattern",
+      "pattern": "",
+      "input": "a",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 1,
+      "actualPosition": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "feature": "Literal acceptance",
+      "pattern": "a",
+      "input": "a",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "feature": "Literal rejection",
+      "pattern": "a",
+      "input": "b",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "feature": "Full match only",
+      "pattern": "a",
+      "input": "aa",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "feature": "Union left branch",
+      "pattern": "a|b",
+      "input": "a",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "feature": "Union right branch",
+      "pattern": "a|b",
+      "input": "b",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "feature": "Concatenation precedence",
+      "pattern": "a|bb",
+      "input": "bb",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "feature": "Precedence rejection",
+      "pattern": "a|bb",
+      "input": "ab",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "feature": "Grouped repetition",
+      "pattern": "(ab)*",
+      "input": "abab",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T18",
+      "feature": "Grouped rejection",
+      "pattern": "(ab)*",
+      "input": "aba",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T19",
+      "feature": "Explicit epsilon",
+      "pattern": "ε",
+      "input": "",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T20",
+      "feature": "Epsilon rejects symbols",
+      "pattern": "ε",
+      "input": "a",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "feature": "Nullable union",
+      "pattern": "a|ε",
+      "input": "",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T22",
+      "feature": "Epsilon concatenation",
+      "pattern": "aεb",
+      "input": "ab",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T23",
+      "feature": "Epsilon cycle termination",
+      "pattern": "(ε|a)*",
+      "input": "aaa",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "feature": "Nested star",
+      "pattern": "(a*)*",
+      "input": "aaa",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T25",
+      "feature": "Empty group",
+      "pattern": "()",
+      "input": "",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 2,
+      "actualPosition": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "T26",
+      "feature": "Leading union",
+      "pattern": "|a",
+      "input": "a",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 1,
+      "actualPosition": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "T27",
+      "feature": "Leading star",
+      "pattern": "*a",
+      "input": "a",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 1,
+      "actualPosition": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "T28",
+      "feature": "Extra closing parenthesis",
+      "pattern": "ab)",
+      "input": "ab",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 3,
+      "actualPosition": 3,
+      "status": "PASS"
+    },
+    {
+      "id": "T29",
+      "feature": "Unsupported plus",
+      "pattern": "a+",
+      "input": "a",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 2,
+      "actualPosition": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "T30",
+      "feature": "Pattern whitespace",
+      "pattern": "a b",
+      "input": "ab",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 2,
+      "actualPosition": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "T31",
+      "feature": "Input whitespace",
+      "pattern": "ab",
+      "input": "a b",
+      "expected": "input_error",
+      "actual": "input_error",
+      "expectedPosition": 2,
+      "actualPosition": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "T32",
+      "feature": "Literal epsilon in test field",
+      "pattern": "ε",
+      "input": "ε",
+      "expected": "input_error",
+      "actual": "input_error",
+      "expectedPosition": 1,
+      "actualPosition": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "T33",
+      "feature": "Case sensitivity",
+      "pattern": "A",
+      "input": "a",
+      "expected": "syntax_error",
+      "actual": "syntax_error",
+      "expectedPosition": 1,
+      "actualPosition": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "T34",
+      "feature": "Pattern size boundary",
+      "pattern": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T35",
+      "feature": "Pattern size overflow",
+      "pattern": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": "",
+      "expected": "limit_error",
+      "actual": "limit_error",
+      "expectedPosition": 161,
+      "actualPosition": 161,
+      "status": "PASS"
+    },
+    {
+      "id": "T36",
+      "feature": "Input size boundary",
+      "pattern": "a*",
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T37",
+      "feature": "Input size overflow",
+      "pattern": "a*",
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "limit_error",
+      "actual": "limit_error",
+      "expectedPosition": 201,
+      "actualPosition": 201,
+      "status": "PASS"
+    },
+    {
+      "id": "T38",
+      "feature": "Group depth boundary",
+      "pattern": "((((((((((((((((((((((((((((((((a))))))))))))))))))))))))))))))))",
+      "input": "a",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T39",
+      "feature": "Group depth overflow",
+      "pattern": "(((((((((((((((((((((((((((((((((a)))))))))))))))))))))))))))))))))",
+      "input": "a",
+      "expected": "limit_error",
+      "actual": "limit_error",
+      "expectedPosition": 33,
+      "actualPosition": 33,
+      "status": "PASS"
+    },
+    {
+      "id": "T40",
+      "feature": "Empty active-state propagation",
+      "pattern": "ab",
+      "input": "bbb",
+      "expected": "rejected",
+      "actual": "rejected",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T41",
+      "feature": "Star and union precedence",
+      "pattern": "ab*|b",
+      "input": "abbb",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T42",
+      "feature": "Epsilon star",
+      "pattern": "ε*",
+      "input": "",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T43",
+      "feature": "Multiple alternatives",
+      "pattern": "a|b|ab",
+      "input": "ab",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    },
+    {
+      "id": "T44",
+      "feature": "Nested nullable expression",
+      "pattern": "((a|ε)b)*",
+      "input": "babb",
+      "expected": "accepted",
+      "actual": "accepted",
+      "expectedPosition": null,
+      "actualPosition": null,
+      "status": "PASS"
+    }
+  ],
+  "failures": []
+}
