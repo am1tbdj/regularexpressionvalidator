@@ -1,0 +1,9 @@
+{
+  "name": "regular-expression-validator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CSET302 classical regex parser and Thompson epsilon-NFA simulator",
+  "scripts": { "test": "node ../TestCases/run_tests.js", "test:browser": "node ../TestCases/browser_checks.js" },
+  "devDependencies": { "playwright": "1.62.1" },
+  "engines": { "node": ">=18" }
+}
