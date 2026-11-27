@@ -1,0 +1,12 @@
+# Milestone II submission checklist
+- PDF report and editable DOCX are in Report/.
+- Working engine, offline browser UI and CLI are in SourceCode/.
+- README documents exact setup, entry points, supported grammar and limitations.
+- Function contracts and dependencies are documented in SourceCode/.
+- Actual results, examples, edge cases and manual trace are in TestCases/.
+- Real captures of core output are in Screenshots/.
+- Browser automation is supplied but not reported as passed. Check the UI locally before your demo.
+- Fill the group ID and confirm actual member tasks in the editable report before submission.
+- No live service was deployed; no public demo URL is claimed.
+- No passwords, API keys, node_modules, browser binaries or build caches are included.
+- Confirm the faculty evaluation slot within 23-27 November 2026.
